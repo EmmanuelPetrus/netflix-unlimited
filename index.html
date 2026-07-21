@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Unlimited — Streaming Without Borders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #14110F;
+    --panel: #1D1815;
+    --panel-2: #241E1A;
+    --crimson: #C4442E;
+    --crimson-dark: #8F2E1D;
+    --gold: #D9A441;
+    --cream: #EFE6D8;
+    --text: #F5F1EA;
+    --muted: #ABA096;
+    --border: rgba(245,241,234,0.14);
+    --border-soft: rgba(245,241,234,0.08);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a{ color: inherit; text-decoration:none; }
+  button{ font-family: inherit; cursor: pointer; }
+  ::selection{ background: var(--crimson); color: var(--text); }
+
+  h1,h2,h3,h4{ font-family: 'Fraunces', serif; margin: 0; }
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 18px; height: 1px;
+    background: var(--gold);
+    display:inline-block;
+  }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------------- NAV ---------------- */
+  header.site-nav{
+    position: sticky; top:0; z-index: 100;
+    background: rgba(20,17,15,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width: 1180px; margin: 0 auto; padding: 18px 32px;
+    display:flex; align-items:center; justify-content: space-between;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.25rem;
+    letter-spacing: 0.01em; display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{
+    width:9px; height:9px; border-radius:50%; background: var(--crimson);
+    box-shadow: 0 0 0 3px rgba(196,68,46,0.25);
+  }
+  nav.tabs{ display:flex; gap: 6px; background: var(--panel); padding:5px; border-radius: 999px; border: 1px solid var(--border-soft); }
+  nav.tabs button{
+    background: none; border: none; color: var(--muted);
+    font-size: 0.82rem; font-weight:600; padding: 9px 18px; border-radius: 999px;
+    letter-spacing: 0.02em; transition: all .25s ease;
+  }
+  nav.tabs button.active{ background: var(--crimson); color: var(--text); }
+  nav.tabs button:hover:not(.active){ color: var(--text); }
+  .nav-cta{
+    background: var(--gold); color: var(--ink); font-weight:700; font-size:0.8rem;
+    padding: 11px 20px; border-radius: 999px; border:none; white-space: nowrap;
+  }
+  .nav-cta:hover{ background: #ecbc5f; }
+  @media (max-width: 860px){
+    nav.tabs{ display:none; }
+  }
+
+  /* ---------------- PAGE VISIBILITY ---------------- */
+  .page{ display:none; }
+  .page.active{ display:block; animation: fadein .45s ease; }
+  @keyframes fadein{ from{opacity:0; transform: translateY(8px);} to{opacity:1; transform:none;} }
+
+  /* ---------------- BOARDING PASS MOTIF ---------------- */
+  .ticket{
+    position: relative;
+    background: linear-gradient(155deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: visible;
+  }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    width: 26px; height: 26px;
+    background: var(--ink);
+    border-radius: 50%;
+    top: 50%; transform: translateY(-50%);
+  }
+  .ticket::before{ left: -13px; }
+  .ticket::after{ right: -13px; }
+  .ticket .perf{
+    position: absolute; top:0; bottom:0; left: var(--stubline, 68%);
+    border-left: 2px dashed rgba(245,241,234,0.22);
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    padding: 96px 0 90px;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(196,68,46,0.28), transparent 60%),
+      radial-gradient(ellipse 700px 500px at -10% 30%, rgba(217,164,65,0.10), transparent 60%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 60px; align-items:center;
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+    line-height: 1.06; font-weight: 700; letter-spacing: -0.01em;
+    margin: 22px 0 22px;
+  }
+  .hero h1 em{ font-style: italic; color: var(--crimson); font-weight: 500; }
+  .hero p.sub{
+    font-size: 1.08rem; color: var(--muted); max-width: 480px; line-height:1.6;
+  }
+  .cta-row{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn-primary{
+    background: var(--crimson); color:var(--text); font-weight:700; font-size:0.95rem;
+    padding:16px 26px; border-radius: 12px; border:none; letter-spacing:0.01em;
+    box-shadow: 0 10px 24px rgba(196,68,46,0.28);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 14px 28px rgba(196,68,46,0.4); }
+  .btn-ghost{
+    background: transparent; color: var(--text); font-weight:600; font-size:0.95rem;
+    padding:16px 24px; border-radius: 12px; border: 1px solid var(--border);
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{ border-color: var(--gold); background: rgba(217,164,65,0.06); }
+
+  /* Hero boarding pass illustration */
+  .hero-pass{
+    --stubline: 72%;
+    padding: 28px 26px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .hero-pass .route{
+    display:flex; align-items:center; justify-content: space-between;
+    padding-right: 90px;
+  }
+  .hero-pass .route .city{ font-family:'Fraunces', serif; font-size:1.5rem; font-weight:600; }
+  .hero-pass .route .plane{ color: var(--gold); font-size:1.1rem; }
+  .hero-pass .sub-row{ display:flex; justify-content: space-between; padding-right:90px; margin-top:6px; }
+  .hero-pass .sub-row span{ font-size: 0.66rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-pass .divider{ height:1px; background: var(--border); margin: 22px 0; margin-right:90px; }
+  .hero-pass .field-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; padding-right: 90px; }
+  .hero-pass .field-grid .k{ font-size:0.62rem; color: var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+  .hero-pass .field-grid .v{ font-size:0.95rem; color: var(--text); margin-top:4px; font-weight:600; }
+  .hero-pass .stub{
+    position:absolute; right:0; top:0; bottom:0; width:90px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-pass .stub span{
+    writing-mode: vertical-rl; text-orientation: mixed;
+    font-size:0.7rem; letter-spacing:0.2em; color: var(--gold); text-transform: uppercase;
+  }
+
+  /* ---------------- SECTION SCAFFOLD ---------------- */
+  section{ padding: 88px 0; }
+  section.tight{ padding: 70px 0; }
+  .section-head{ max-width: 620px; margin-bottom: 52px; }
+  .section-head h2{ font-size: clamp(1.7rem, 3vw, 2.3rem); margin-top:14px; font-weight:600; line-height:1.15; }
+  .section-head p{ color: var(--muted); margin-top:14px; line-height:1.6; font-size:1.02rem; }
+  .divider-line{ border:none; border-top:1px solid var(--border-soft); margin:0; }
+
+  /* ---------------- WHO IT'S FOR (Home) ---------------- */
+  .who-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .who-card{
+    background: var(--panel); border:1px solid var(--border-soft); border-radius: 16px;
+    padding: 30px 26px; transition: transform .25s ease, border-color .25s ease;
+  }
+  .who-card:hover{ transform: translateY(-4px); border-color: var(--border); }
+  .who-card .icon{
+    width:46px; height:46px; border-radius:12px; background: rgba(196,68,46,0.14);
+    display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:18px;
+  }
+  .who-card h3{ font-size:1.15rem; font-weight:600; margin-bottom:10px; }
+  .who-card p{ color:var(--muted); font-size:0.92rem; line-height:1.55; }
+
+  /* ---------------- HIGHLIGHTS ---------------- */
+  .highlight-row{
+    display:grid; grid-template-columns: repeat(3,1fr); gap:0;
+    border:1px solid var(--border-soft); border-radius:16px; overflow:hidden;
+  }
+  .highlight-item{ padding: 30px 28px; border-right:1px solid var(--border-soft); }
+  .highlight-item:last-child{ border-right:none; }
+  .highlight-item .tag{ font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase;}
+  .highlight-item h4{ font-size:1.05rem; font-weight:600; margin:10px 0 8px; }
+  .highlight-item p{ color:var(--muted); font-size:0.9rem; line-height:1.55; margin:0; }
+  @media (max-width: 860px){
+    .highlight-row{ grid-template-columns: 1fr; }
+    .highlight-item{ border-right:none; border-bottom:1px solid var(--border-soft); }
+  }
+
+  /* ---------------- FEATURES (gates) ---------------- */
+  .gate{
+    display:grid; grid-template-columns: 130px 1fr; gap: 36px;
+    padding: 40px 0; border-top: 1px solid var(--border-soft);
+    align-items: start;
+  }
+  .gate:last-child{ border-bottom: 1px solid var(--border-soft); }
+  .gate-num{
+    font-family:'IBM Plex Mono', monospace; color: var(--gold);
+  }
+  .gate-num .lbl{ font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:6px;}
+  .gate-num .no{ font-size:2.1rem; font-weight:600; }
+  .gate-body h3{ font-size:1.3rem; font-weight:600; margin-bottom:14px; }
+  .gate-cols{ display:grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .gate-cols .lab{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; display:block;}
+  .gate-cols p{ margin:0; color: var(--text); font-size:0.95rem; line-height:1.6; opacity:0.88; }
+  @media (max-width: 760px){
+    .gate{ grid-template-columns: 1fr; gap:14px; }
+    .gate-cols{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------------- PRICING ---------------- */
+  .price-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; }
+  .price-ticket{
+    --stubline: 100%;
+    display:flex; flex-direction:column;
+    padding: 0;
+  }
+  .price-ticket.featured{ border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 20px 40px rgba(217,164,65,0.12); }
+  .price-top{ padding: 30px 28px 22px; }
+  .price-top .plan-tag{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--gold); }
+  .price-top h3{ font-size:1.35rem; font-weight:600; margin: 10px 0 18px; }
+  .price-top .amount{ font-family:'Fraunces', serif; font-size: 2.5rem; font-weight:700; }
+  .price-top .amount span{ font-family:'Inter',sans-serif; font-size:0.95rem; font-weight:500; color:var(--muted); }
+  .perf-line{ border-top: 2px dashed rgba(245,241,234,0.18); margin: 0 0; position:relative; }
+  .perf-line::before, .perf-line::after{
+    content:""; position:absolute; top:-9px; width:18px; height:18px; background: var(--ink); border-radius:50%;
+  }
+  .perf-line::before{ left:-27px; }
+  .perf-line::after{ right:-27px; }
+  .price-feats{ padding: 24px 28px 30px; flex:1; display:flex; flex-direction:column; }
+  .price-feats ul{ list-style:none; margin:0 0 26px; padding:0; flex:1; }
+  .price-feats li{
+    font-size: 0.9rem; color: var(--text); padding: 9px 0; border-bottom:1px solid var(--border-soft);
+    display:flex; justify-content: space-between; gap:10px;
+  }
+  .price-feats li:last-child{ border-bottom:none; }
+  .price-feats li .v{ color: var(--muted); font-family:'IBM Plex Mono',monospace; font-size:0.82rem; text-align:right; }
+  .price-select{
+    width:100%; padding: 14px; border-radius:10px; border:1px solid var(--border);
+    background: transparent; color: var(--text); font-weight:700; font-size:0.9rem;
+    transition: all .2s ease;
+  }
+  .price-ticket.featured .price-select{ background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .price-select:hover{ border-color: var(--gold); }
+
+  .addon-card{
+    margin-top: 34px; display:flex; align-items:center; justify-content: space-between;
+    background: var(--panel); border:1px solid var(--border-soft); border-radius:16px; padding: 26px 30px; gap: 20px; flex-wrap: wrap;
+  }
+  .addon-card h4{ font-size:1.05rem; font-weight:600; margin-bottom:6px; }
+  .addon-card p{ color:var(--muted); font-size:0.9rem; margin:0; max-width:460px; }
+  .addon-price{ font-family:'Fraunces',serif; font-size:1.7rem; font-weight:700; color: var(--gold); white-space:nowrap; }
+  @media (max-width: 900px){
+    .price-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------------- TRUST STATS ---------------- */
+  .stat-row{ display:grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .stat-card{ text-align:center; padding: 40px 20px; border:1px solid var(--border-soft); border-radius:16px; background: var(--panel); }
+  .stat-card .num{ font-family:'Fraunces', serif; font-size: 2.6rem; font-weight:700; color: var(--crimson); }
+  .stat-card .lbl{ margin-top:10px; color: var(--muted); font-size:0.9rem; }
+  @media (max-width: 760px){ .stat-row{ grid-template-columns: 1fr; } }
+
+  /* ---------------- TESTIMONIALS (postcards) ---------------- */
+  .postcard-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .postcard{
+    background: var(--cream); color: var(--ink); border-radius: 14px; padding: 32px;
+    position: relative; transform: rotate(-0.6deg);
+  }
+  .postcard:nth-child(2){ transform: rotate(0.6deg); }
+  .postcard .stamp{
+    position:absolute; top:22px; right:24px; width:52px; height:52px; border:2px solid var(--crimson);
+    border-radius:6px; display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-size:0.6rem; color: var(--crimson); text-align:center; line-height:1.2;
+    transform: rotate(8deg);
+  }
+  .postcard p.quote{ font-family:'Fraunces', serif; font-size:1.08rem; line-height:1.55; font-style:italic; margin: 6px 60px 22px 0;}
+  .postcard .who{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color: var(--crimson-dark); font-weight:600; }
+  @media (max-width: 760px){ .postcard-row{ grid-template-columns:1fr; } }
+
+  /* ---------------- FINAL CTA BANNER ---------------- */
+  .final-banner{
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--crimson-dark), var(--crimson) 55%, #9c5a2e);
+    padding: 70px 50px; text-align:center; position:relative; overflow:hidden;
+  }
+  .final-banner::before{
+    content:"✈"; position:absolute; font-size:14rem; opacity:0.07; right:-20px; top:-40px; transform: rotate(18deg);
+  }
+  .final-banner .eyebrow{ color: var(--cream); }
+  .final-banner .eyebrow::before{ background: var(--cream); }
+  .final-banner h2{ font-size: clamp(1.8rem,3.6vw,2.7rem); margin: 18px 0 14px; font-weight:700; color:var(--text); }
+  .final-banner p{ color: rgba(245,241,234,0.85); font-size:1.05rem; max-width:520px; margin: 0 auto 32px; }
+  .final-banner .btn-primary{ background: var(--ink); box-shadow:none; }
+  .final-banner .btn-primary:hover{ background:#000; }
+
+  /* ---------------- FOOTER ---------------- */
+  footer{ border-top:1px solid var(--border-soft); padding: 46px 0 60px; }
+  .footer-inner{ display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:18px; }
+  .footer-inner .logo{ font-size:1.05rem; }
+  .foot-links{ display:flex; gap: 28px; }
+  .foot-links a{ color: var(--muted); font-size:0.85rem; }
+  .foot-links a:hover{ color: var(--text); }
+  .foot-note{ color: var(--muted); font-size:0.78rem; margin-top:22px; }
+
+  @media (max-width: 760px){
+    .wrap{ padding: 0 20px; }
+    .hero{ padding: 60px 0 60px; }
+    .hero-grid{ grid-template-columns: 1fr; gap: 44px; }
+    .who-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>Netflix Unlimited</div>
+    <nav class="tabs" id="tabs">
+      <button data-page="home" class="active">Home</button>
+      <button data-page="features">Features</button>
+      <button data-page="pricing">Pricing</button>
+      <button data-page="get-started">Get Started</button>
+    </nav>
+    <button class="nav-cta" onclick="goTo('pricing')">Choose a Plan</button>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Streaming, Reimagined for Life on the Move</span>
+        <h1>Uncompromised entertainment.<br><em>Streaming without borders.</em></h1>
+        <p class="sub">Stream unlimited 4K HDR movies, hit series, and live global events — at home or on the move. Smart device recognition, flexible travel passes, and full-feature HD on every plan.</p>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="goTo('get-started')">Start Your 14-Day Free Travel Pass</button>
+          <button class="btn-ghost" onclick="goTo('pricing')">Explore Plans &amp; Tiers</button>
+        </div>
+      </div>
+      <div class="ticket hero-pass">
+        <div class="perf"></div>
+        <div class="route">
+          <span class="city">HOME</span>
+          <span class="plane">✈</span>
+          <span class="city">ANYWHERE</span>
+        </div>
+        <div class="sub-row"><span>Origin — All Devices</span><span>Destination — No Limits</span></div>
+        <div class="divider"></div>
+        <div class="field-grid">
+          <div><div class="k">Passenger</div><div class="v">All Profiles</div></div>
+          <div><div class="k">Class</div><div class="v">4K HDR</div></div>
+          <div><div class="k">Status</div><div class="v">Verified</div></div>
+          <div><div class="k">Gate</div><div class="v">Any Network</div></div>
+          <div><div class="k">Boarding</div><div class="v">Instant</div></div>
+          <div><div class="k">Validity</div><div class="v">Unlimited</div></div>
+        </div>
+        <div class="stub"><span>Travel Pass</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Built For</span>
+        <h2>Who Netflix Unlimited is built for</h2>
+      </div>
+      <div class="who-grid">
+        <div class="who-card">
+          <div class="icon">✈️</div>
+          <h3>The Nomadic &amp; Traveling Household</h3>
+          <p>Never worry about household access limits again. Whether you're traveling for business, on vacation, or living across two locations, your smart device pass keeps every profile active wherever you go.</p>
+        </div>
+        <div class="who-card">
+          <div class="icon">📱</div>
+          <h3>The Value-Driven Mobile Streamer</h3>
+          <p>Get premium entertainment without compromise. Our ad-supported tier delivers full 1080p HD streaming, offline downloads, and TV casting — all at a price that fits your monthly budget.</p>
+        </div>
+        <div class="who-card">
+          <div class="icon">⚽</div>
+          <h3>The Live Sports &amp; Broadcast Fan</h3>
+          <p>Catch high-stakes live events — NFL games, WWE Raw, and global entertainment specials — streamed in real time with zero buffering and interactive stats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Platform Highlights</span>
+        <h2>What makes it different</h2>
+      </div>
+      <div class="highlight-row">
+        <div class="highlight-item">
+          <span class="tag">Access</span>
+          <h4>Zero Location Barriers</h4>
+          <p>Automatic biometric device-token verification replaces frustrating one-time codes, wherever you land.</p>
+        </div>
+        <div class="highlight-item">
+          <span class="tag">Offline</span>
+          <h4>Offline Access Everywhere</h4>
+          <p>Download your favorite movies and shows to watch on flights, commutes, or anywhere signal drops.</p>
+        </div>
+        <div class="highlight-item">
+          <span class="tag">Audio</span>
+          <h4>Instant Multi-Language Dubbing</h4>
+          <p>Watch international hits with native, cinema-quality voice dubbing available from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= FEATURES ================= -->
+<div class="page" id="page-features">
+  <section style="padding-top:70px;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Core Technology</span>
+        <h2>Everything that keeps your streaming moving with you</h2>
+        <p>Four boarding gates, each solving a different piece of friction between you and what you want to watch.</p>
+      </div>
+
+      <div class="gate">
+        <div class="gate-num"><span class="lbl">Gate</span><span class="no">01</span></div>
+        <div class="gate-body">
+          <h3>Seamless Travel Streaming — Smart Pass Technology</h3>
+          <div class="gate-cols">
+            <div><span class="lab">How it works</span><p>Smart device recognition automatically remembers your phones, laptops, and tablets. When you travel, access follows you seamlessly — no locked home screen, no tedious SMS challenges.</p></div>
+            <div><span class="lab">The benefit</span><p>Continuous, uninterrupted access for every member of your household, wherever life takes you.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="gate-num"><span class="lbl">Gate</span><span class="no">02</span></div>
+        <div class="gate-body">
+          <h3>Uncompromised HD Ad-Supported Streaming</h3>
+          <div class="gate-cols">
+            <div><span class="lab">How it works</span><p>We rebuilt our budget tier from the ground up: full 1080p HD picture, AirPlay and Chromecast support, and offline mobile downloads with light, non-intrusive 15-second breaks.</p></div>
+            <div><span class="lab">The benefit</span><p>Premium streaming performance at our lowest monthly price point.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="gate-num"><span class="lbl">Gate</span><span class="no">03</span></div>
+        <div class="gate-body">
+          <h3>Express Global Audio — Studio-Quality Dubbing</h3>
+          <div class="gate-cols">
+            <div><span class="lab">How it works</span><p>Advanced studio voice-matching dubs original international shows with natural tone, emotion, and lip-sync precision across 30+ native languages simultaneously.</p></div>
+            <div><span class="lab">The benefit</span><p>Discover world-class series from Korea, Spain, Japan, and Latin America without reading subtitles.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="gate-num"><span class="lbl">Gate</span><span class="no">04</span></div>
+        <div class="gate-body">
+          <h3>Ultra-HD Live Event Broadcasts</h3>
+          <div class="gate-cols">
+            <div><span class="lab">How it works</span><p>High-speed edge delivery networks stream major live sports, concerts, and comedy specials in 4K HDR with real-time interactive overlays and stats.</p></div>
+            <div><span class="lab">The benefit</span><p>Experience stadium-level energy right from your living room screen.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ================= PRICING ================= -->
+<div class="page" id="page-pricing">
+  <section style="padding-top:70px;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Transparent Monthly Plans</span>
+        <h2>No contracts. Cancel anytime.</h2>
+      </div>
+
+      <div class="price-grid">
+        <div class="ticket price-ticket">
+          <div class="perf"></div>
+          <div class="price-top">
+            <span class="plan-tag">Standard with Ads</span>
+            <h3>Everyday Streaming</h3>
+            <div class="amount">$8.99<span>/mo</span></div>
+          </div>
+          <div class="perf-line"></div>
+          <div class="price-feats">
+            <ul>
+              <li>Video quality <span class="v">Full HD 1080p</span></li>
+              <li>Simultaneous streams <span class="v">2 devices</span></li>
+              <li>Ad-free watching <span class="v">Light 15-sec ads</span></li>
+              <li>Offline downloads <span class="v">Included</span></li>
+              <li>Travel Pass slots <span class="v">—</span></li>
+              <li>Spatial audio <span class="v">—</span></li>
+            </ul>
+            <button class="price-select">Choose Ad Plan</button>
+          </div>
+        </div>
+
+        <div class="ticket price-ticket">
+          <div class="perf"></div>
+          <div class="price-top">
+            <span class="plan-tag">Standard</span>
+            <h3>Ad-Free Standard</h3>
+            <div class="amount">$15.49<span>/mo</span></div>
+          </div>
+          <div class="perf-line"></div>
+          <div class="price-feats">
+            <ul>
+              <li>Video quality <span class="v">Full HD 1080p</span></li>
+              <li>Simultaneous streams <span class="v">2 devices</span></li>
+              <li>Ad-free watching <span class="v">100%</span></li>
+              <li>Offline downloads <span class="v">Included</span></li>
+              <li>Travel Pass slots <span class="v">1 included</span></li>
+              <li>Spatial audio <span class="v">—</span></li>
+            </ul>
+            <button class="price-select">Choose Standard</button>
+          </div>
+        </div>
+
+        <div class="ticket price-ticket featured">
+          <div class="perf"></div>
+          <div class="price-top">
+            <span class="plan-tag">Premium 4K</span>
+            <h3>The Full Journey</h3>
+            <div class="amount">$22.99<span>/mo</span></div>
+          </div>
+          <div class="perf-line"></div>
+          <div class="price-feats">
+            <ul>
+              <li>Video quality <span class="v">4K Ultra HD + HDR</span></li>
+              <li>Simultaneous streams <span class="v">4 devices</span></li>
+              <li>Ad-free watching <span class="v">100%</span></li>
+              <li>Offline downloads <span class="v">6 devices</span></li>
+              <li>Travel Pass slots <span class="v">2 included</span></li>
+              <li>Spatial audio <span class="v">Included</span></li>
+            </ul>
+            <button class="price-select">Choose Premium</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="addon-card">
+        <div>
+          <h4>Add-On: Flexible Family &amp; Travel Pass</h4>
+          <p>Add a mobile device, secondary residence, or family member outside your primary household — without upgrading your entire monthly plan.</p>
+        </div>
+        <div class="addon-price">$3.99<span style="font-family:'Inter',sans-serif; font-size:0.95rem; color:var(--muted); font-weight:500;">/mo</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GET STARTED ================= -->
+<div class="page" id="page-get-started">
+
+  <section style="padding-top:70px;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Members Trust Us</span>
+        <h2>Proof, not promises</h2>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="num">325M+</div><div class="lbl">Active members in 190+ countries</div></div>
+        <div class="stat-card"><div class="num">99.99%</div><div class="lbl">Streaming uptime, globally</div></div>
+        <div class="stat-card"><div class="num">100%</div><div class="lbl">Freedom guarantee — cancel anytime</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">From Real Members</span>
+        <h2>What active subscribers are saying</h2>
+      </div>
+      <div class="postcard-row">
+        <div class="postcard">
+          <div class="stamp">TRAVEL<br>VERIFIED</div>
+          <p class="quote">"I travel across three time zones every month for business. Before Netflix Unlimited, I was constantly locked out of my account. Now my phone and laptop connect seamlessly wherever I land."</p>
+          <div class="who">David K. — Digital Nomad &amp; Management Consultant</div>
+        </div>
+        <div class="postcard">
+          <div class="stamp">COMMUTE<br>APPROVED</div>
+          <p class="quote">"Restoring downloads and AirPlay to the ad tier was a total game-changer. I get 1080p quality on my morning train commute for under $9 a month."</p>
+          <div class="who">Elena R. — Mobile-First Streamer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="final-banner">
+        <span class="eyebrow">Ready When You Are</span>
+        <h2>Entertainment without boundaries starts now</h2>
+        <p>Join millions of satisfied members today. Choose your plan and cancel anytime.</p>
+        <button class="btn-primary" onclick="goTo('pricing')">Start Your Seamless Streaming Now</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="logo"><span class="dot"></span>Netflix Unlimited</div>
+      <div class="foot-links">
+        <a href="#" onclick="goTo('home')">Home</a>
+        <a href="#" onclick="goTo('features')">Features</a>
+        <a href="#" onclick="goTo('pricing')">Pricing</a>
+        <a href="#" onclick="goTo('get-started')">Get Started</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Netflix Unlimited. Streaming Without Borders. All plans cancel anytime.</div>
+  </div>
+</footer>
+
+<script>
+  function goTo(page){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('nav.tabs button').forEach(b => {
+      b.classList.toggle('active', b.dataset.page === page);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    history.replaceState(null, '', '#' + page);
+  }
+
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-page]');
+    if(btn) goTo(btn.dataset.page);
+  });
+
+  // deep-link support
+  const initial = window.location.hash.replace('#','');
+  if(['home','features','pricing','get-started'].includes(initial)){
+    goTo(initial);
+  }
+</script>
+
+</body>
+</html>
